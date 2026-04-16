@@ -16,3 +16,10 @@ jobs:
           script: |
             cd /var/www/chami-portfoilo
             git pull origin main
+            
+            # Ensure Node.js is available (if using NVM)
+            export NVM_DIR="$HOME/.nvm"
+            [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+
+            npm install
+            npm run build
