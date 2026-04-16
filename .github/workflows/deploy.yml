@@ -14,14 +14,5 @@ jobs:
           username: ${{ secrets.USERNAME }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
-            cd /var/www/chamindu-portfolio
-            if [ ! -d .git ]; then # Git Initialization on VPS
-              git init
-              git remote add origin https://github.com/LonathG/Chamindu-Portfolio.git
-              git fetch
-              git reset --hard origin/main
-            fi
+            cd /var/www/chami-portfoilo
             git pull origin main
-            npm install
-            npm run build
-            pm2 restart "chamindu-portfolio"
